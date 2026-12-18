@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "feed-relay"
+rootProject.name = "discover-relay-shizuku"
 include ":app"

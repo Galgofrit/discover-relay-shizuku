@@ -45,7 +45,7 @@ public class MainActivity extends Activity implements RelayManager.Listener {
 
         TextView hint = new TextView(this);
         hint.setPadding(0, pad, 0, 0);
-        hint.setText("In Lawnchair, choose Feed Relay as the feed provider.");
+        hint.setText("In Lawnchair, choose Discover Relay as the feed provider.");
         root.addView(hint);
 
         setContentView(root);

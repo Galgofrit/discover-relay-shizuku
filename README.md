@@ -1,4 +1,4 @@
-# Feed Relay
+# Discover Relay (Shizuku)
 
 Brings the Google Discover feed back to Lawnchair (and other launchers that speak the AIDL Bridge protocol) on Google app 17.82 and later. No root, no patched Google app: it needs [Shizuku](https://shizuku.rikka.app/).
 
@@ -9,12 +9,12 @@ Unofficial. Not affiliated with Google or Lawnchair.
 ## Setup
 
 1. Install and start Shizuku (via wireless debugging or adb).
-2. Install Feed Relay, open it, and tap **Allow Shizuku access**. It should show `Relay uid: 2000`.
+2. Install Discover Relay, open it, and tap **Allow Shizuku access**. It should show `Relay uid: 2000`.
 3. In Lawnchair:
    - Open the app drawer and search for `/lawnchairdebug` to unlock the debug menu.
    - Open Lawnchair settings and tap the spanner icon in the top right to open the debug menu.
    - Turn on **Show debug menu**, then **pref_ignoreFeedWhitelist**.
-   - Choose **Feed Relay** as the feed provider.
+   - Choose **Discover Relay** as the feed provider.
 4. Go home and swipe right.
 
 After a reboot, start Shizuku again. The feed reconnects on its own.
@@ -28,7 +28,7 @@ The check has two parts:
 - On bind, the package and uid in the intent data (`app://<package>:<uid>`) must match, and that package must be a system app.
 - On every call, the caller's uid must equal that uid.
 
-`com.android.shell` is a system app that owns uid 2000, and Shizuku (when started via adb) runs code as uid 2000. So Feed Relay:
+`com.android.shell` is a system app that owns uid 2000, and Shizuku (when started via adb) runs code as uid 2000. So Discover Relay:
 
 1. binds the overlay service as `app://com.android.shell:2000`,
 2. wraps the returned binder in a forwarder running inside a Shizuku UserService (uid 2000),
