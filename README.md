@@ -4,13 +4,16 @@ Brings the Google Discover feed back to Lawnchair (and other launchers that spea
 
 Unofficial. Not affiliated with Google or Lawnchair.
 
+> **Heads-up:** this was vibe coded. I wouldn't have had time to build it otherwise. It works for me, but if that's a dealbreaker for you, that's completely fine. Fork it, rewrite it, or skip it. Do whatever you want with it.
+
 ## Setup
 
 1. Install and start Shizuku (via wireless debugging or adb).
 2. Install Feed Relay, open it, and tap **Allow Shizuku access**. It should show `Relay uid: 2000`.
 3. In Lawnchair:
    - Open the app drawer and search for `/lawnchairdebug` to unlock the debug menu.
-   - Settings → **Debug menu** → turn on **Show debug menu** and **pref_ignoreFeedWhitelist**.
+   - Open Lawnchair settings and tap the spanner icon in the top right to open the debug menu.
+   - Turn on **Show debug menu**, then **pref_ignoreFeedWhitelist**.
    - Choose **Feed Relay** as the feed provider.
 4. Go home and swipe right.
 
