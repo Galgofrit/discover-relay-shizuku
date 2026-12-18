@@ -2,8 +2,11 @@ package dev.discoverrelay;
 
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.graphics.Insets;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.Window;
+import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -25,13 +28,25 @@ public class MainActivity extends Activity implements RelayManager.Listener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Edge-to-edge (targetSdk 35+) draws content under the action bar, so drop it and lay out our own title.
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
         relay = RelayManager.get(this);
 
         int pad = (int) (24 * getResources().getDisplayMetrics().density);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
-        root.setPadding(pad, pad * 3, pad, pad);
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            v.setPadding(pad + bars.left, pad + bars.top, pad + bars.right, pad + bars.bottom);
+            return WindowInsets.CONSUMED;
+        });
+
+        TextView title = new TextView(this);
+        title.setText(R.string.app_name);
+        title.setTextSize(28);
+        title.setPadding(0, pad, 0, pad);
+        root.addView(title);
 
         status = new TextView(this);
         status.setTextSize(18);
