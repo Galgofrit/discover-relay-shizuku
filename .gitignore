@@ -1,0 +1,18 @@
+# Google app APKs and decompiled sources: never commit these.
+apks/
+decomp/
+*.apk
+*.apks
+*.apkm
+*.xapk
+
+# Build
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Gradle wrapper (overrides a global *.jar ignore)
+!relay/gradle/wrapper/gradle-wrapper.jar
