@@ -1,4 +1,4 @@
-package dev.feedrelay;
+package dev.discoverrelay;
 
 import android.app.Service;
 import android.content.Intent;

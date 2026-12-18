@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace "dev.feedrelay"
+    namespace "dev.discoverrelay"
     compileSdk 36
 
     defaultConfig {
-        applicationId "dev.feedrelay"
+        applicationId "dev.discoverrelay"
         minSdk 30
         targetSdk 36
         versionCode 1

@@ -1,4 +1,4 @@
-package dev.feedrelay;
+package dev.discoverrelay;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -21,7 +21,7 @@ import rikka.shizuku.Shizuku;
 
 /** Main-thread state machine: Shizuku relay + Google app overlay binding -> Lawnchair callbacks. */
 public final class RelayManager {
-    static final String TAG = "FeedRelay";
+    static final String TAG = "DiscoverRelay";
     static final String GSA = "com.google.android.googlequicksearchbox";
     static final String OVERLAY_ACTION = "com.android.launcher3.WINDOW_OVERLAY";
     /** The identity we claim to the Google app: com.android.shell is a system app owning uid 2000. */

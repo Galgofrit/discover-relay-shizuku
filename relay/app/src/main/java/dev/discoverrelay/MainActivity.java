@@ -1,4 +1,4 @@
-package dev.feedrelay;
+package dev.discoverrelay;
 
 import android.app.Activity;
 import android.content.pm.PackageManager;

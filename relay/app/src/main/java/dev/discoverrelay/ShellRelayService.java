@@ -1,4 +1,4 @@
-package dev.feedrelay;
+package dev.discoverrelay;
 
 import android.os.Binder;
 import android.os.IBinder;
@@ -16,7 +16,7 @@ import java.util.WeakHashMap;
  * transaction has to originate here.
  */
 public class ShellRelayService extends IShellRelay.Stub {
-    private static final String TAG = "FeedRelay/Shell";
+    private static final String TAG = "DiscoverRelay/Shell";
 
     private final WeakHashMap<IBinder, ForwardingBinder> proxies = new WeakHashMap<>();
 

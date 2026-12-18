@@ -1,4 +1,4 @@
-package dev.feedrelay;
+package dev.discoverrelay;
 
 // Runs inside a Shizuku UserService (uid 2000 when Shizuku was started via adb).
 interface IShellRelay {
