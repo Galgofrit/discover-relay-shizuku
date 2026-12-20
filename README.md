@@ -9,7 +9,7 @@ Unofficial. Not affiliated with Google or Lawnchair.
 ## Setup
 
 1. Install and start Shizuku (via wireless debugging or adb).
-2. Install Discover Relay, open it, and tap **Allow Shizuku access**. It should show `Relay uid: 2000`.
+2. Install Discover Relay ([latest APK](https://github.com/Galgofrit/discover-relay-shizuku/releases/latest)), open it, and tap **Allow Shizuku access**. It should show `Relay uid: 2000`.
 3. In Lawnchair:
    - Open the app drawer and search for `/lawnchairdebug` to unlock the debug menu.
    - Open Lawnchair settings and tap the spanner icon in the top right to open the debug menu.

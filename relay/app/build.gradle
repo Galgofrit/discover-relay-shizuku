@@ -11,7 +11,31 @@ android {
         minSdk 30
         targetSdk 36
         versionCode 1
-        versionName "0.1"
+        versionName "0.1.0"
+    }
+
+    // Release signing is read from outside the repo: $DISCOVER_RELAY_SIGNING or ~/.config/discover-relay/signing.properties
+    // (storeFile, storePassword, keyAlias, keyPassword). Without it, release builds come out unsigned.
+    def signingFile = file(System.getenv("DISCOVER_RELAY_SIGNING") ?: "${System.getProperty("user.home")}/.config/discover-relay/signing.properties")
+    if (signingFile.exists()) {
+        def p = new Properties()
+        signingFile.withInputStream { p.load(it) }
+        signingConfigs {
+            release {
+                storeFile file(p.storeFile)
+                storePassword p.storePassword
+                keyAlias p.keyAlias
+                keyPassword p.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Shizuku instantiates ShellRelayService by class name, so keep R8 off.
+            minifyEnabled false
+            if (signingFile.exists()) signingConfig signingConfigs.release
+        }
     }
 
     buildFeatures {

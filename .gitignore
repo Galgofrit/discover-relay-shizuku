@@ -16,3 +16,6 @@ local.properties
 
 # Gradle wrapper (overrides a global *.jar ignore)
 !relay/gradle/wrapper/gradle-wrapper.jar
+
+# Release artifacts
+dist/
